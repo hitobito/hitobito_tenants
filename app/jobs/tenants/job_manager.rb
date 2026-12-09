@@ -33,7 +33,8 @@ module Tenants
 
       Tenant.find_each do |tenant|
         tenant_jobs.each do |job_class|
-          if Delayed::Job.where("handler LIKE '%#{job_class}%'").where(tenant: tenant.name).exists?
+          handlers = Delayed::Job.where("handler LIKE ?", "%#{job_class}%")
+          if handlers.where(tenant: tenant.name).exists?
             scheduled << [job_class, tenant]
           else
             missing << [job_class, tenant]
