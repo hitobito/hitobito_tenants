@@ -12,6 +12,8 @@ ENV['RAILS_HOST_NAME'] = 'hitobito.local'
 
 require File.join(ENV['APP_ROOT'], 'spec', 'spec_helper.rb')
 
+MockDns.add_mail_domains('hitobito.com')
+
 # Maintain test schema for core and wagon specs
 #
 # This normally checks for ActiveRecord::Migration.maintain_test_schema
