@@ -2,12 +2,14 @@
 host = https://www.transifex.com
 type = YML
 
-[hitobito_tenants.models-tenants]
+# Resources managed by the Transifex GitHub integration (see transifex.yml),
+# slug = md5("github#hitobito/hitobito_tenants#master#<source_file>")
+[o:hitobito:p:hitobito_tenants:r:73f619f62d0fbc740cb16edf06654b4a]
 file_filter = config/locales/models.tenants.<lang>.yml
 source_file = config/locales/models.tenants.de.yml
 source_lang = de
 
-[hitobito_tenants.views-tenants]
+[o:hitobito:p:hitobito_tenants:r:a54fe74e0a508c0325473ac1fa23cf4e]
 file_filter = config/locales/views.tenants.<lang>.yml
 source_file = config/locales/views.tenants.de.yml
 source_lang = de
