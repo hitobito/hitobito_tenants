@@ -19,10 +19,7 @@ module Apartment
         switch(tenant) do
           migrate_core
           migrate_wagons
-          Person.reset_column_information
-          CustomContent::Translation.reset_column_information
-          MailLog.reset_column_information
-          CustomContent.reset_column_information
+          reset_model_column_information
           seed # core
           seed_wagons
         end
@@ -36,6 +33,12 @@ module Apartment
 
       def migrate_wagons
         wagons.each { |wagon| wagon.migrate(nil) }
+      end
+
+      # Migrations may use models whose tables later migrations change, which leaves
+      # their cached columns stale for the rest of the process.
+      def reset_model_column_information
+        ActiveRecord::Base.descendants.reject(&:abstract_class?).each(&:reset_column_information)
       end
 
       def seed_wagons
